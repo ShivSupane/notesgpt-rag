@@ -20,7 +20,7 @@ Students spend significant time searching across lecture notes, textbooks, and s
 - **Hallucination Control & Security:** Combines a deterministic relevance threshold gate, strict grounding prompts, prompt-injection defense (PDF text is isolated as untrusted `<context>`), and standardized fallback: `"Not found in the uploaded notes."`
 - **AI Notes Summarization:** Generates a short summary, important concepts, key definitions (with page badges), revision points, and source references for any uploaded PDF.
 - **Interactive Quiz Generator:** Creates 5 four-option MCQs with answers hidden server-side until submission, then grades answers with score, percentage, explanations, and citations.
-- **BYOK Google Gemini Support:** Password-masked key input, free key setup instructions, live verification (`POST /validate-key`), model selector with automatic fallback across Gemini models, delete-key option, and clear `401`/`429` error alerts.
+- **BYOK Google Gemini Support:** Password-masked key input accepting all Google AI Studio key formats (e.g., `AIza...` and `AQ....`), free key setup instructions, live verification (`POST /validate-key`), model selector with automatic fallback across Gemini models, delete-key option, and clear `401`/`429` error alerts.
 - **Minimal Responsive Frontend:** Zero-build-step HTML/CSS/JS UI with **Settings open by default** (credentials persist across refresh) and a **true-black Dark Mode** toggle.
 
 ---
@@ -34,7 +34,7 @@ Students spend significant time searching across lecture notes, textbooks, and s
 | **Vector Database** | ChromaDB (per-session isolated collections, cosine similarity) |
 | **Backend API** | Python 3.13, FastAPI, Uvicorn, Pydantic v2, Tenacity |
 | **Frontend** | HTML5, CSS3, Vanilla JavaScript (zero build step) |
-| **Testing & Eval** | Pytest (37 offline tests), Ragas |
+| **Testing & Eval** | Pytest (38 offline tests), Ragas |
 
 ---
 
@@ -99,6 +99,7 @@ live rag/
 ├── sample_data/
 │   └── sample_notes.pdf     # 4-page sample ML/RL/NN/RAG study guide
 ├── .env.example
+├── .gitattributes
 ├── .gitignore
 ├── pytest.ini
 ├── requirements.txt
@@ -144,7 +145,7 @@ In a second terminal:
 python -m http.server 3000 --directory frontend
 ```
 
-Open `http://127.0.0.1:3000`. The **Settings** bar opens by default so you can paste and verify your Google Gemini API key (`AIza...`), select a model (`Auto` or specific model), and toggle **Dark Mode**.
+Open `http://127.0.0.1:3000`. The **Settings** bar opens by default so you can paste and verify your Google Gemini API key (`AIza...` or `AQ....`), select a model (`Auto` or specific model), and toggle **Dark Mode** (true black, zero blue tint). Credentials remain stored locally across refreshes until you click **Delete Key**.
 
 ---
 
@@ -206,7 +207,7 @@ All unit and API integration tests mock external Gemini calls and run **offline*
 .\.venv\Scripts\pytest.exe
 ```
 
-Latest verified run: **37 passed in 1.65s** covering PDF extraction, page preservation, chunking, duplicate detection, citations, prompt-injection isolation, FastAPI CRUD/isolation/rate-limiting, summarization, quiz answer hiding & scoring, and BYOK key validation.
+Latest verified run: **38 passed in 1.47s** covering PDF extraction, page preservation, chunking, duplicate detection, citations, prompt-injection isolation, FastAPI CRUD/isolation/rate-limiting, summarization, quiz answer hiding & scoring, and BYOK key validation (including `AIza...` and `AQ....` Google AI Studio formats).
 
 ---
 
