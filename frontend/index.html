@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NotesGPT — AI-Powered Study Assistant</title>
+  <script>
+    (function () {
+      var saved = localStorage.getItem("notesgpt_theme");
+      if (saved === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="logo" aria-hidden="true">N</div>
+      <div>
+        <h1 class="brand">NotesGPT</h1>
+        <p class="tagline">Evidence-based study assistant</p>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button id="themeToggleBtn" class="btn btn-ghost btn-sm" type="button" title="Toggle dark mode" aria-pressed="false">
+        Dark Mode
+      </button>
+      <button id="keyStatusBadge" class="status-pill status-checking" type="button" title="Configure your Google Gemini API key">
+        <span class="dot"></span>
+        <span id="keyStatusText">API Key Needed</span>
+      </button>
+      <span id="healthBadge" class="status-pill status-checking" title="Backend connection status">
+        <span class="dot"></span>
+        <span id="healthText">Checking API...</span>
+      </span>
+      <button id="toggleSettingsBtn" class="btn btn-ghost btn-sm" type="button" aria-expanded="true">
+        Hide Settings
+      </button>
+    </div>
+  </header>
+
+  <div id="settingsBar" class="settings-bar">
+    <div class="settings-inner">
+      <!-- BYOK Google Gemini API Key -->
+      <div class="settings-section-full">
+        <div class="settings-grid">
+          <label class="settings-field settings-field-wide">
+            <span>Google Gemini API Key (Google AI Studio keys, e.g. <code>AIza...</code> or <code>AQ....</code>)</span>
+            <div class="inline-group">
+              <input
+                id="apiKeyInput"
+                type="password"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Paste your Google Gemini API key..."
+              />
+              <button id="toggleKeyVisibilityBtn" class="btn btn-ghost btn-sm" type="button">
+                Show
+              </button>
+              <button id="saveKeyBtn" class="btn btn-primary btn-sm" type="button">
+                Verify &amp; Save
+              </button>
+              <button id="clearKeyBtn" class="btn btn-danger btn-sm" type="button">
+                Delete Key
+              </button>
+            </div>
+            <small class="privacy-note">
+              Privacy note: Your API key is stored <strong>only in your browser</strong> (<code>localStorage</code>)
+              and sent per-request solely to call Google Gemini for your notes. It is never saved on the server.
+            </small>
+            <div id="keyValidationAlert" class="inline-alert hidden" role="alert"></div>
+          </label>
+
+          <label class="settings-field">
+            <span>Gemini Model</span>
+            <select id="modelSelect">
+              <option value="auto">Auto (recommended fallback)</option>
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+              <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+              <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+              <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+            </select>
+          </label>
+        </div>
+
+        <details class="key-help">
+          <summary>How to generate a free Google Gemini API key</summary>
+          <ol>
+            <li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio — API Keys</a> and sign in with your Google account.</li>
+            <li>Click <strong>Create API key</strong> (select a new or existing project).</li>
+            <li>Copy the key (e.g. starts with <code>AIza...</code> or <code>AQ....</code>).</li>
+            <li>Paste it in the box above and click <strong>Verify &amp; Save</strong>.</li>
+            <li>You can delete your key anytime using the <strong>Delete Key</strong> button above.</li>
+          </ol>
+        </details>
+      </div>
+
+      <!-- Backend URL & Session ID -->
+      <div class="settings-grid settings-divider">
+        <label class="settings-field">
+          <span>Backend API URL</span>
+          <div class="inline-group">
+            <input id="apiUrlInput" type="url" placeholder="http://127.0.0.1:8000" />
+            <button id="saveSettingsBtn" class="btn btn-ghost btn-sm" type="button">Reconnect</button>
+          </div>
+        </label>
+        <div class="settings-field">
+          <span>Session ID (isolates your PDFs)</span>
+          <div class="inline-group">
+            <code id="sessionIdDisplay" class="session-code"></code>
+            <button id="newSessionBtn" class="btn btn-ghost btn-sm" type="button">New Session</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="layout">
+    <!-- Sidebar: Study Materials -->
+    <aside class="sidebar">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Study Materials</h2>
+          <span id="docCountBadge" class="count-badge">0</span>
+        </div>
+
+        <label id="dropZone" class="drop-zone" for="pdfInput">
+          <input id="pdfInput" type="file" accept="application/pdf,.pdf" multiple hidden />
+          <div class="drop-icon" aria-hidden="true">📄</div>
+          <p class="drop-title">Drop PDFs here or click to browse</p>
+          <p class="drop-sub">Multiple PDFs supported</p>
+        </label>
+
+        <div id="uploadStatus" class="upload-status hidden" aria-live="polite"></div>
+
+        <div class="doc-list-wrap">
+          <div id="docList" class="doc-list">
+            <p class="empty-hint">No PDFs uploaded yet. Add lecture notes to get started.</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <section class="workspace">
+      <nav class="tabs" role="tablist" aria-label="Study tools">
+        <button class="tab active" role="tab" aria-selected="true" data-tab="ask" type="button">
+          Ask Notes
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="summarize" type="button">
+          Summarize Notes
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="quiz" type="button">
+          Generate Quiz
+        </button>
+      </nav>
+
+      <!-- Global alert -->
+      <div id="globalAlert" class="alert hidden" role="alert"></div>
+
+      <!-- Tab 1: Ask Notes -->
+      <div id="tab-ask" class="tab-panel active" role="tabpanel">
+        <div class="panel qa-panel">
+          <div id="qaHistory" class="qa-history">
+            <div class="welcome-card">
+              <h3>Ask grounded questions from your notes</h3>
+              <p>
+                NotesGPT answers strictly using your uploaded PDFs and provides exact
+                file names, page numbers, and supporting excerpts. If a topic is missing,
+                it tells you <em>"Not found in the uploaded notes."</em>
+              </p>
+            </div>
+          </div>
+
+          <form id="askForm" class="ask-form">
+            <textarea
+              id="questionInput"
+              rows="2"
+              placeholder="Ask a question about your uploaded PDFs... (Enter to send, Shift+Enter for new line)"
+              required
+            ></textarea>
+            <button id="askBtn" class="btn btn-primary" type="submit">Ask</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Tab 2: Summarize Notes -->
+      <div id="tab-summarize" class="tab-panel" role="tabpanel">
+        <div class="panel">
+          <div class="tool-toolbar">
+            <label class="select-label">
+              <span>Select document</span>
+              <select id="summaryDocSelect">
+                <option value="">Upload a PDF first...</option>
+              </select>
+            </label>
+            <button id="summarizeBtn" class="btn btn-primary" type="button">
+              Summarize Document
+            </button>
+          </div>
+
+          <div id="summaryOutput" class="study-output">
+            <p class="empty-hint">
+              Choose an uploaded PDF and click <strong>Summarize Document</strong> to generate
+              a concise summary, key concepts, definitions, and revision points.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Generate Quiz -->
+      <div id="tab-quiz" class="tab-panel" role="tabpanel">
+        <div class="panel">
+          <div class="tool-toolbar">
+            <label class="select-label">
+              <span>Quiz source</span>
+              <select id="quizDocSelect">
+                <option value="">All uploaded documents</option>
+              </select>
+            </label>
+            <button id="generateQuizBtn" class="btn btn-primary" type="button">
+              Generate 5-Question Quiz
+            </button>
+          </div>
+
+          <div id="quizOutput" class="study-output">
+            <p class="empty-hint">
+              Generate a 5-question multiple-choice quiz from your study materials.
+              Correct answers and explanations remain hidden until you submit.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js?v=4"></script>
+</body>
+</html>

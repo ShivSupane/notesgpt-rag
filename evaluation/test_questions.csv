@@ -1,0 +1,21 @@
+id,type,expected_file,expected_page,question,ground_truth
+1,answerable,sample_notes.pdf,1,What is machine learning according to the notes?,"Machine learning is a subset of artificial intelligence that enables systems to learn patterns from data and improve performance on a task without being explicitly programmed."
+2,answerable,sample_notes.pdf,1,What are the three primary paradigms of machine learning?,"The three primary paradigms are supervised learning, unsupervised learning, and reinforcement learning."
+3,answerable,sample_notes.pdf,1,What are two common tasks in supervised learning?,"Common tasks in supervised learning are classification (predicting discrete categories such as spam detection) and regression (predicting continuous values such as house prices)."
+4,answerable,sample_notes.pdf,1,Name two common unsupervised learning techniques mentioned in the notes.,"Common unsupervised learning techniques mentioned are k-means clustering and principal component analysis (PCA)."
+5,answerable,sample_notes.pdf,2,How is reinforcement learning formally modeled?,"Reinforcement learning is formally modeled as a Markov Decision Process (MDP) defined by the tuple (S, A, P, R, gamma)."
+6,answerable,sample_notes.pdf,2,What does gamma represent in a Markov Decision Process?,"Gamma is the discount factor between 0 and 1 controlling the importance of future rewards."
+7,answerable,sample_notes.pdf,2,What is the objective of a reinforcement learning agent?,"The objective of an RL agent is to learn an optimal policy that maximizes the expected cumulative discounted reward over time."
+8,answerable,sample_notes.pdf,2,What is the exploration-exploitation trade-off in reinforcement learning?,"It is the balance between trying new actions to discover better rewards (exploration) and choosing actions already known to yield high rewards (exploitation)."
+9,answerable,sample_notes.pdf,3,What activation functions are mentioned for neural networks?,"The activation functions mentioned are ReLU and sigmoid."
+10,answerable,sample_notes.pdf,3,How does backpropagation compute gradients in a neural network?,"Backpropagation applies the chain rule of calculus to compute gradients of the loss with respect to every weight in the network."
+11,answerable,sample_notes.pdf,3,What is overfitting in neural networks?,"Overfitting occurs when a model memorizes training data and generalizes poorly to unseen data."
+12,answerable,sample_notes.pdf,3,Which regularization techniques help reduce overfitting?,"Regularization techniques such as dropout, weight decay, and early stopping help reduce overfitting."
+13,answerable,sample_notes.pdf,4,What is Retrieval-Augmented Generation (RAG)?,"RAG combines an information retrieval component with a large language model (LLM), retrieving relevant document passages at query time and supplying them as context to the LLM."
+14,answerable,sample_notes.pdf,4,Which vector database is mentioned as an example for storing embeddings in RAG?,"ChromaDB is mentioned as an example vector database for storing embeddings."
+15,answerable,sample_notes.pdf,4,How does the retrieval stage fetch the top-K most similar chunks?,"It embeds the student's question and fetches the top-K most similar chunks using cosine similarity."
+16,unanswerable,,,Who invented the steam engine?,Not found in the uploaded notes.
+17,unanswerable,,,What is the capital city of Japan?,Not found in the uploaded notes.
+18,unanswerable,,,How does photosynthesis convert sunlight into glucose in plants?,Not found in the uploaded notes.
+19,unanswerable,,,What is the recommended learning rate value for Adam optimizer in TensorFlow?,Not found in the uploaded notes.
+20,unanswerable,,,Which year was the Transformer architecture paper Attention Is All You Need published?,Not found in the uploaded notes.
