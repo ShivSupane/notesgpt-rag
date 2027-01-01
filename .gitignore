@@ -37,6 +37,10 @@ evaluation/results/*.json
 *.log
 logs/
 
+# Temporary Hugging Face upload folder
+hf-upload/
+hf-space/
+
 # IDE / OS
 .vscode/
 .idea/

@@ -1,3 +1,27 @@
 # Hugging Face Spaces (Gradio SDK, Free Tier) dependencies
--r requirements-prod.txt
-gradio>=5.0.0
+# Self-contained (no -r includes, because HF mounts only requirements.txt into /tmp/)
+
+# Core LLM & Embeddings
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-text-splitters>=0.3.0
+langchain-google-genai>=2.0.0
+google-genai>=1.0.0
+
+# Vector Store
+chromadb>=0.6.0
+
+# PDF Processing
+PyMuPDF>=1.25.0
+
+# Backend API
+fastapi>=0.115.0
+python-multipart>=0.0.12
+
+# Configuration & Validation
+pydantic>=2.10.0
+pydantic-settings>=2.7.0
+python-dotenv>=1.0.0
+
+# Reliability
+tenacity>=9.0.0

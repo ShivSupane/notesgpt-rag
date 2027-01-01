@@ -728,25 +728,29 @@ modelSelect.addEventListener("change", () => {
   localStorage.setItem(STORAGE_GEMINI_MODEL, state.geminiModel);
 });
 
-saveSettingsBtn.addEventListener("click", () => {
-  const newUrl = (apiUrlInput.value || DEFAULT_API_URL).trim().replace(/\/+$/, "");
-  state.apiUrl = newUrl;
-  localStorage.setItem(STORAGE_API_URL, state.apiUrl);
-  clearAlert();
-  checkHealth();
-  loadDocuments();
-});
+if (saveSettingsBtn) {
+  saveSettingsBtn.addEventListener("click", () => {
+    const newUrl = (apiUrlInput?.value || DEFAULT_API_URL).trim().replace(/\/+$/, "");
+    state.apiUrl = newUrl;
+    localStorage.setItem(STORAGE_API_URL, state.apiUrl);
+    clearAlert();
+    checkHealth();
+    loadDocuments();
+  });
+}
 
-newSessionBtn.addEventListener("click", () => {
-  state.sessionId = generateSessionId();
-  localStorage.setItem(STORAGE_SESSION_ID, state.sessionId);
-  sessionIdDisplay.textContent = state.sessionId;
-  state.activeQuiz = null;
-  state.quizAnswers = {};
-  quizOutput.innerHTML = `<p class="empty-hint">Generate a 5-question multiple-choice quiz from your study materials.</p>`;
-  summaryOutput.innerHTML = `<p class="empty-hint">Choose an uploaded PDF and click <strong>Summarize Document</strong>.</p>`;
-  loadDocuments();
-});
+if (newSessionBtn) {
+  newSessionBtn.addEventListener("click", () => {
+    state.sessionId = generateSessionId();
+    localStorage.setItem(STORAGE_SESSION_ID, state.sessionId);
+    if (sessionIdDisplay) sessionIdDisplay.textContent = state.sessionId;
+    state.activeQuiz = null;
+    state.quizAnswers = {};
+    quizOutput.innerHTML = `<p class="empty-hint">Generate a 5-question multiple-choice quiz from your study materials.</p>`;
+    summaryOutput.innerHTML = `<p class="empty-hint">Choose an uploaded PDF and click <strong>Summarize Document</strong>.</p>`;
+    loadDocuments();
+  });
+}
 
 pdfInput.addEventListener("change", (e) => uploadFiles(e.target.files));
 
@@ -785,10 +789,10 @@ generateQuizBtn.addEventListener("click", handleGenerateQuiz);
 
 // Initialize (settings panel stays visible on load; saved credentials persist across refresh)
 applyTheme(state.theme);
-apiUrlInput.value = state.apiUrl;
+if (apiUrlInput) apiUrlInput.value = state.apiUrl;
 apiKeyInput.value = state.geminiKey;
 modelSelect.value = state.geminiModel;
-sessionIdDisplay.textContent = state.sessionId;
+if (sessionIdDisplay) sessionIdDisplay.textContent = state.sessionId;
 openSettings();
 updateKeyStatusBadge();
 checkHealth();
