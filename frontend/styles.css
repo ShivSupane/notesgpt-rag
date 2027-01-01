@@ -195,6 +195,14 @@ button.status-pill:hover {
   border-top: 1px solid var(--border);
 }
 
+.advanced-settings {
+  margin-top: 0;
+}
+
+.advanced-grid {
+  margin-top: 0.65rem;
+}
+
 .settings-field {
   display: flex;
   flex-direction: column;

@@ -5,7 +5,13 @@ const STORAGE_SESSION_ID = "notesgpt_session_id";
 const STORAGE_GEMINI_KEY = "notesgpt_gemini_api_key";
 const STORAGE_GEMINI_MODEL = "notesgpt_gemini_model";
 const STORAGE_THEME = "notesgpt_theme";
-const DEFAULT_API_URL = "http://127.0.0.1:8000";
+const isLocalSeparateFrontend =
+  (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost") &&
+  window.location.port === "3000";
+const DEFAULT_API_URL =
+  window.location.protocol.startsWith("http") && !isLocalSeparateFrontend
+    ? window.location.origin
+    : "http://127.0.0.1:8000";
 
 function generateSessionId() {
   const random = Math.random().toString(36).slice(2, 10);

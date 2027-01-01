@@ -12,7 +12,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <header class="topbar">
@@ -98,23 +98,26 @@
         </details>
       </div>
 
-      <!-- Backend URL & Session ID -->
-      <div class="settings-grid settings-divider">
-        <label class="settings-field">
-          <span>Backend API URL</span>
-          <div class="inline-group">
-            <input id="apiUrlInput" type="url" placeholder="http://127.0.0.1:8000" />
-            <button id="saveSettingsBtn" class="btn btn-ghost btn-sm" type="button">Reconnect</button>
-          </div>
-        </label>
-        <div class="settings-field">
-          <span>Session ID (isolates your PDFs)</span>
-          <div class="inline-group">
-            <code id="sessionIdDisplay" class="session-code"></code>
-            <button id="newSessionBtn" class="btn btn-ghost btn-sm" type="button">New Session</button>
+      <!-- Advanced: Backend URL & Session ID (collapsed by default for clean UI) -->
+      <details class="key-help advanced-settings">
+        <summary>Advanced settings (Backend URL &amp; Session ID)</summary>
+        <div class="settings-grid advanced-grid">
+          <label class="settings-field">
+            <span>Backend API URL</span>
+            <div class="inline-group">
+              <input id="apiUrlInput" type="url" placeholder="https://your-backend-url.com" />
+              <button id="saveSettingsBtn" class="btn btn-ghost btn-sm" type="button">Reconnect</button>
+            </div>
+          </label>
+          <div class="settings-field">
+            <span>Session ID (isolates your PDFs)</span>
+            <div class="inline-group">
+              <code id="sessionIdDisplay" class="session-code"></code>
+              <button id="newSessionBtn" class="btn btn-ghost btn-sm" type="button">New Session</button>
+            </div>
           </div>
         </div>
-      </div>
+      </details>
     </div>
   </div>
 
@@ -237,6 +240,6 @@
     </section>
   </main>
 
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

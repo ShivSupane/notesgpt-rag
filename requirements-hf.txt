@@ -1,0 +1,3 @@
+# Hugging Face Spaces (Gradio SDK, Free Tier) dependencies
+-r requirements-prod.txt
+gradio>=5.0.0
